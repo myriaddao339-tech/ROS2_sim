@@ -16,8 +16,8 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='gideon',
-    maintainer_email='axel.adje12@gmail.com',
+    maintainer='Axel Adje',
+    maintainer_email='311455037+myriaddao339-tech@users.noreply.github.com',
     description='TODO: Package description',
     license='Apache License 2.0',
     extras_require={

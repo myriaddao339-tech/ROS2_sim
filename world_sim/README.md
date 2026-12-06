@@ -43,6 +43,14 @@ multi-obstacle layout lived in git history / older versions of this file.)
 
 ## Running the full stack
 
+**First time only:** `build/` and `install/` are not versioned, so build the
+workspace once (and again after changing the code):
+
+```bash
+cd ~/Desktop/ROS2_sim
+colcon build
+```
+
 **Option A — the easy way** (scripts open Gazebo and SITL in separate
 terminals):
 
@@ -83,9 +91,13 @@ sim_vehicle.py \
     --model JSON \
     --console \
     --out=127.0.0.1:14555 \
-    --out=192.168.125.89:14550 \
+    --out=<GCS_IP>:14550 \
     --out=udp:127.0.0.1:14550
 ```
+
+`<GCS_IP>` is the LAN IP of the machine running the ground station (Mission
+Planner, QGroundControl), e.g. the Windows host of the VM; drop that line if
+there is none. `start_sitl.sh` reads it from the `GCS_IP` environment variable.
 
 Terminal 3 — the ODA stack (also enables the camera stream):
 

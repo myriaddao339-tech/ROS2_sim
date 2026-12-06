@@ -1,1 +1,10 @@
 log/
+
+# colcon build outputs: rebuild them with `colcon build`
+build/
+install/
+
+# ArduPilot SITL logs and MAVProxy telemetry
+logs/
+*.tlog
+*.tlog.raw

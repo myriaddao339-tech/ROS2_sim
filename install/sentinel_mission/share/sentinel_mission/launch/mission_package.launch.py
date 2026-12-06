@@ -1,1 +1,0 @@
-/home/ubuntu/Desktop/ROS2_sim/build/sentinel_mission/launch/mission_package.launch.py

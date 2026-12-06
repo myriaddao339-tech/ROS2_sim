@@ -4,11 +4,20 @@
 #
 # The extra --out=udp:127.0.0.1:14550 is for MAVROS (the ROS launch file
 # listens on that port with fcu_url=udp://:14550@).
+#
+# Optional: set GCS_IP to also send MAVLink to a ground station (Mission
+# Planner, QGroundControl) on another machine, e.g. the Windows host of a VM:
+#   GCS_IP=<its LAN IP> bash start_sitl.sh
 
 set -euo pipefail
 
 ARDUPILOT_DIR="${ARDUPILOT_HOME:-$HOME/ardupilot}"
 cd "$ARDUPILOT_DIR/Tools/autotest"
+
+GCS_OUT=()
+if [[ -n "${GCS_IP:-}" ]]; then
+    GCS_OUT=(--out="${GCS_IP}:14550")
+fi
 
 exec sim_vehicle.py \
     -v ArduCopter \
@@ -16,5 +25,5 @@ exec sim_vehicle.py \
     --model JSON \
     --console \
     --out=127.0.0.1:14555 \
-    --out=192.168.125.89:14550 \
+    ${GCS_OUT[@]+"${GCS_OUT[@]}"} \
     --out=udp:127.0.0.1:14550

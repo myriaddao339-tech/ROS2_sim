@@ -25,7 +25,7 @@ NOT started (launched separately, per user's choice):
   - Gazebo:          gz sim -v4 -r obstacle_course.sdf   (world_sim/worlds/)
   - ArduPilot SITL:  sim_vehicle.py -v ArduCopter -f gazebo-iris --model JSON
                      --console --out=127.0.0.1:14555
-                     --out=192.168.125.89:14550
+                     --out=<GCS_IP>:14550       <-- optional ground station, see world_sim/README.md
                      --out=udp:127.0.0.1:14550    <-- extra --out for MAVROS
 
 MAVROS defaults to fcu_url=udp://:14550@ (listen on UDP 14550), so SITL

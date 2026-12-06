@@ -4,7 +4,7 @@
   <name>navigation_pkg</name>
   <version>0.0.0</version>
   <description>TODO: Package description</description>
-  <maintainer email="axel.adje12@gmail.com">gideon</maintainer>
+  <maintainer email="311455037+myriaddao339-tech@users.noreply.github.com">Axel Adje</maintainer>
   <license>Apache Licence 2.0</license>
 
   <depend>rclpy</depend>

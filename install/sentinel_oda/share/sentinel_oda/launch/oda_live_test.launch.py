@@ -1,1 +1,0 @@
-/home/ubuntu/Desktop/ROS2_sim/build/sentinel_oda/launch/oda_live_test.launch.py
